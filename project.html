@@ -1,118 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Details | Akash Mahajan</title>
-
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-<style>
-.project-detail-hero{background:linear-gradient(135deg,#21201c,#3a3935,#21201c);color:#fff;padding:120px 0 80px;position:relative}
-.project-detail-content{position:relative;z-index:2}
-.back-btn{position:fixed;top:100px;left:20px;background:#f53003;color:#fff;padding:1rem;border-radius:50%;z-index:1000}
-
-.feature-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:2rem;
-  margin-top:3rem
-}
-.feature-card{
-  background:#fff;padding:2rem;border-radius:10px;
-  box-shadow:0 5px 15px rgba(0,0,0,.1);
-  border-left:4px solid #f53003
-}
-
-.gallery-container{margin-top:3rem}
-.project-gallery{display:flex;overflow:hidden}
-.gallery-slide{min-width:100%}
-.gallery-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-  gap:2rem;padding:2rem
-}
-.gallery-item{
-  background:linear-gradient(45deg,#f53003,#ff6b3d);
-  height:250px;border-radius:10px;
-  display:flex;align-items:center;justify-content:center;
-  position:relative;color:#fff
-}
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 10px;
-}
-.gallery-item i{font-size:3rem}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Case Study | Akash Mahajan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
 
-<a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
-
-<section class="project-detail-hero">
-<div class="container project-detail-content">
-  <h1 id="title"></h1>
-  <p id="subtitle" style="color:#f53003;font-size:1.3rem"></p>
-  <p id="description"></p>
-  <div id="techTags" style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem"></div>
-</div>
-</section>
-
-<section style="padding:80px 0;background:#f8f9fa">
-<div class="container">
-<h2 class="section-title">Project Gallery</h2>
-<div class="gallery-container">
-  <div class="project-gallery" id="projectGallery"></div>
-</div>
-</div>
-</section>
-
-<section style="padding:80px 0">
-<div class="container">
-<h2 class="section-title">Key Features</h2>
-<div class="feature-grid" id="features"></div>
-</div>
-</section>
-
-<script src="projects-data.js"></script>
-<script>
-const key = new URLSearchParams(window.location.search).get("project");
-const data = projects[key];
-
-if(!data){document.body.innerHTML="<h2>Project Not Found</h2>";}
-
-document.getElementById("title").innerText=data.title;
-document.getElementById("subtitle").innerText=data.subtitle;
-document.getElementById("description").innerText=data.description;
-
-document.getElementById("techTags").innerHTML =
-  data.tech.map(t=>`<span style="background:rgba(245,48,3,.2);color:#f53003;padding:.5rem 1rem;border-radius:20px">${t}</span>`).join("");
-
-document.getElementById("projectGallery").innerHTML = `
-  <div class="gallery-slide">
-    <div class="gallery-grid">
-      ${data.galleryImages.map(img => `
-        <div class="gallery-item">
-          <img src="${img}" alt="${data.title}" loading="lazy">
-        </div>
-      `).join("")}
+  <header class="detail-topbar">
+    <div class="container detail-topbar-inner">
+      <a href="index.html#projects" class="btn btn-glass btn-sm">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Projects</span>
+      </a>
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">AM</span>
+        <span class="logo-text">Akash<span class="accent-dot">.</span></span>
+      </a>
+      <div id="topLiveWrap"></div>
     </div>
+  </header>
+
+  <main>
+    <section class="detail-hero">
+      <div class="container">
+        <span class="section-kicker font-mono" id="kicker">CASE STUDY</span>
+        <h1 class="hero-heading" id="title" style="margin-bottom: 12px;">Loading...</h1>
+        <p id="subtitle" style="color: var(--accent); font-size: 1.15rem; font-weight: 600; margin-bottom: 18px;"></p>
+        <p id="description" style="color: var(--text-secondary); max-width: 780px; font-size: 1.02rem;"></p>
+        <div id="techTags" class="cs-tags" style="margin-top: 24px;"></div>
+      </div>
+    </section>
+
+    <section class="section" id="gallerySection" style="padding-top: 24px; padding-bottom: 48px;">
+      <div class="container">
+        <h2 class="cs-section-title">Product Screenshots</h2>
+        <div class="detail-gallery-grid" id="projectGallery"></div>
+      </div>
+    </section>
+
+    <section class="section" id="highlightsSection" style="padding-top: 20px; padding-bottom: 48px;">
+      <div class="container">
+        <h2 class="cs-section-title">Engineering Impact &amp; Ownership</h2>
+        <ul class="cs-highlights" id="highlightsList"></ul>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 20px; padding-bottom: 84px;">
+      <div class="container">
+        <h2 class="cs-section-title">Key Capabilities &amp; Architecture</h2>
+        <div class="cs-features" id="features"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">
+      <i class="fas fa-times"></i>
+    </button>
+    <img id="lightboxImg" src="" alt="Screenshot preview">
   </div>
-`;
 
-document.getElementById("features").innerHTML =
-  data.features.map(f=>`
-    <div class="feature-card">
-      <div style="color:#f53003;font-size:2rem;margin-bottom:1rem"><i class="fas ${f.icon}"></i></div>
-      <h3>${f.title}</h3>
-      <p>${f.text}</p>
-    </div>
-  `).join("");
-</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="projects-data.js"></script>
+  <script>
+    (function () {
+      const key = new URLSearchParams(window.location.search).get('project');
+      const data = typeof projects !== 'undefined' ? projects[key] : null;
 
+      if (!data) {
+        document.querySelector('main').innerHTML = `
+          <div class="container" style="padding: 120px 24px; text-align: center;">
+            <h1 class="section-title" style="margin-bottom: 16px;">Project Not Found</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">The requested project case study does not exist.</p>
+            <a href="index.html#projects" class="btn btn-primary">Return to Portfolio</a>
+          </div>`;
+        return;
+      }
+
+      document.title = `${data.title} — Case Study | Akash Mahajan`;
+      document.getElementById('kicker').textContent = `${data.categoryLabel.toUpperCase()} • ${data.company.toUpperCase()} (${data.period})`;
+      document.getElementById('title').textContent = data.title;
+      document.getElementById('subtitle').textContent = data.subtitle;
+      document.getElementById('description').textContent = data.description;
+
+      if (data.liveUrl) {
+        document.getElementById('topLiveWrap').innerHTML = `
+          <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <span>Visit Live</span>
+            <i class="fas fa-external-link-alt"></i>
+          </a>`;
+      }
+
+      document.getElementById('techTags').innerHTML = data.tech
+        .map((t) => `<span class="project-tag">${t}</span>`)
+        .join('');
+
+      const gallerySection = document.getElementById('gallerySection');
+      if (data.galleryImages && data.galleryImages.length) {
+        document.getElementById('projectGallery').innerHTML = data.galleryImages
+          .map(
+            (img) => `
+            <div class="detail-shot cs-shot" data-src="${img}">
+              <img src="${img}" alt="${data.title} screenshot" loading="lazy">
+            </div>`
+          )
+          .join('');
+      } else {
+        gallerySection.style.display = 'none';
+      }
+
+      const highlightsSection = document.getElementById('highlightsSection');
+      if (data.highlights && data.highlights.length) {
+        document.getElementById('highlightsList').innerHTML = data.highlights
+          .map((h) => `<li>${h}</li>`)
+          .join('');
+      } else {
+        highlightsSection.style.display = 'none';
+      }
+
+      document.getElementById('features').innerHTML = data.features
+        .map(
+          (f) => `
+          <div class="cs-feature-box">
+            <i class="fas ${f.icon}"></i>
+            <h4>${f.title}</h4>
+            <p>${f.text}</p>
+          </div>`
+        )
+        .join('');
+
+      if (typeof gsap !== 'undefined') {
+        gsap.from('.detail-hero .container > *', {
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+      }
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      document.addEventListener('click', (e) => {
+        const shot = e.target.closest('.cs-shot');
+        if (shot) {
+          lightboxImg.src = shot.dataset.src;
+          lightbox.classList.add('open');
+          lightbox.setAttribute('aria-hidden', 'false');
+        }
+      });
+
+      function closeLb() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      lightboxClose.addEventListener('click', closeLb);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLb();
+      });
+    })();
+  </script>
 </body>
+
 </html>
