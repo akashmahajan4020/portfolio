@@ -168,7 +168,7 @@
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(255, 77, 41, ${(1 - mdist / 160) * 0.25})`;
+          ctx.strokeStyle = `rgba(237, 108, 60, ${(1 - mdist / 160) * 0.3})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -192,7 +192,13 @@
     lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true
+      smoothWheel: true,
+      prevent: (node) =>
+        Boolean(
+          node &&
+            node.closest &&
+            node.closest('.modal-backdrop, .modal-container, .mobile-drawer, .lightbox')
+        )
     });
 
     if (typeof ScrollTrigger !== 'undefined') {
@@ -666,7 +672,14 @@
     if (!modal) return;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('modal-open');
     document.body.classList.add('modal-open');
+    const scrollBox = modal.querySelector('.modal-container');
+    if (scrollBox) {
+      scrollBox.scrollTop = 0;
+      scrollBox.setAttribute('tabindex', '-1');
+      scrollBox.focus({ preventScroll: true });
+    }
     if (lenis) lenis.stop();
   }
 
@@ -675,6 +688,7 @@
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     if (!document.querySelector('.modal-backdrop.open, .lightbox.open')) {
+      document.documentElement.classList.remove('modal-open');
       document.body.classList.remove('modal-open');
       if (lenis) lenis.start();
     }

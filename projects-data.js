@@ -71,7 +71,7 @@ const projects = {
     liveUrl: "https://hrmart.co.in/",
     badge: "AI + Payments",
     icon: "fa-layer-group",
-    accent: "#ff4d29",
+    accent: "#ed6c3c",
     description:
       "Built and maintained backend modules and REST APIs for three distinct user roles (Vendor, Agent, Super Admin) on an e-commerce platform serving mobile-app customers, featuring Razorpay payments and Gemini + Groq AI automation.",
     highlights: [
