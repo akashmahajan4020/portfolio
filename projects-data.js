@@ -181,35 +181,6 @@ const projects = {
     galleryImages: ["shakebug.png", "shakebug2.png", "shakebug3.png"]
   },
 
-  globalmusicjunction: {
-    id: "globalmusicjunction",
-    title: "Global Music Junction",
-    subtitle: "Enterprise Music Distribution & AWS Automation Platform",
-    category: ["backend", "fullstack"],
-    categoryLabel: "Backend & Cloud",
-    company: "Production Project",
-    period: "2024",
-    liveUrl: "https://www.globalmusicjunction.com/",
-    badge: "AWS + Media",
-    icon: "fa-music",
-    accent: "#ec4899",
-    description:
-      "Music distribution platform featuring vendor track uploads, multi-stage admin approvals, and AWS cloud automation for seamless media processing and catalog management.",
-    highlights: [
-      "Built secure vendor upload pipelines integrated with AWS cloud storage and automated asset workflows.",
-      "Implemented admin review and approval queues for music catalog governance.",
-      "Streamlined metadata management for artists, labels, and distribution partners."
-    ],
-    tech: ["PHP", "AWS", "MySQL", "Admin Panel", "Media Pipeline"],
-    features: [
-      { icon: "fa-cloud-upload-alt", title: "AWS Media Automation", text: "Automated cloud storage handling for large audio assets and artwork." },
-      { icon: "fa-check-double", title: "Approval Workflows", text: "Structured vendor submission and admin moderation queues." },
-      { icon: "fa-music", title: "Catalog Management", text: "Track metadata, licensing status, and release scheduling tools." },
-      { icon: "fa-shield-alt", title: "Role Permissions", text: "Controlled access across label vendors, reviewers, and super admins." }
-    ],
-    galleryImages: ["gmj.png", "gmj2.png", "gmj3.png"]
-  },
-
   reservemytable: {
     id: "reservemytable",
     title: "Reserve My Table (RMT)",
@@ -237,35 +208,6 @@ const projects = {
       { icon: "fa-bell", title: "Instant Alerts", text: "Automated booking confirmations and reminder notifications." }
     ],
     galleryImages: ["reservemytable1.png", "reseerve2.png", "reservemy3.png"]
-  },
-
-  flowkar: {
-    id: "flowkar",
-    title: "Flowkar",
-    subtitle: "Custom WordPress Social Media Management Platform",
-    category: ["wordpress", "fullstack"],
-    categoryLabel: "WordPress & CMS",
-    company: "Production Project",
-    period: "2024",
-    liveUrl: "https://wp.flowkar.com/",
-    badge: "Custom WP Plugin",
-    icon: "fa-share-alt",
-    accent: "#8b5cf6",
-    description:
-      "Custom WordPress-based social media scheduling and automation platform built for creators and brands with custom plugins, ACF workflows, and social API integrations.",
-    highlights: [
-      "Developed custom WordPress plugins extending core capabilities into a creator SaaS portal.",
-      "Integrated social media scheduling APIs for automated multi-channel publishing.",
-      "Structured SEO-friendly landing pages and dynamic creator dashboards using ACF."
-    ],
-    tech: ["WordPress", "Custom Plugins", "ACF", "Social APIs", "PHP"],
-    features: [
-      { icon: "fa-calendar-check", title: "Post Scheduling", text: "Queue and automate social posts across connected creator accounts." },
-      { icon: "fa-plug", title: "Custom WP Plugins", text: "Purpose-built plugin architecture for dashboards and API webhooks." },
-      { icon: "fa-user-circle", title: "Creator Workspace", text: "Intuitive content management experience inside a custom WordPress shell." },
-      { icon: "fa-chart-line", title: "SEO Architecture", text: "Clean permalinks, metadata optimization, and fast asset delivery." }
-    ],
-    galleryImages: ["flowkar.png", "flowkar2.png", "flowkar3png.png"]
   },
 
   indiamea: {

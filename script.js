@@ -369,26 +369,6 @@
     });
   }
 
-  if (typeof anime !== 'undefined' && !prefersReducedMotion) {
-    anime({
-      targets: '.packet-1',
-      cx: [106, 164],
-      opacity: [0.2, 1, 0.2],
-      duration: 1400,
-      loop: true,
-      easing: 'easeInOutSine'
-    });
-    anime({
-      targets: '.packet-2',
-      cx: [256, 314],
-      opacity: [0.2, 1, 0.2],
-      duration: 1400,
-      delay: 650,
-      loop: true,
-      easing: 'easeInOutSine'
-    });
-  }
-
   const archSnapshots = {
     api: {
       left: ['CLIENT', 'Next.js / App'],
